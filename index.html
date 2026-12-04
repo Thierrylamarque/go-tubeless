@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Tubeless</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: tyre-sidewall poster. Rubber black, sidewall-white lettering, sealant orange as the single loud colour. */
+:root{--rubber:#0f0f0e;--tread:#1a1a18;--panel:#181816;--line:#2c2c28;--wall:#f2efe6;--dim:#a8a59a;--seal:#ff6a13;--ok:#7fd48a;--warn:#ffd23f;
+--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--rubber);color:var(--wall);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance;letter-spacing:.005em}
+p{margin:0}
+a{color:var(--seal)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.tag{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--seal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;border-bottom:1px solid var(--line);background:
+ repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.025) 26px 28px),var(--rubber)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(64px,13vw,168px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--seal)}
+.hero .lede{max-width:46ch;margin-top:22px;font-size:19px;color:var(--wall)}
+.hero .sub{margin-top:14px;color:var(--dim);max-width:46ch}
+.hero .tag{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid var(--seal);border-radius:3px}
+.wheel{width:100%;max-width:440px;justify-self:center;display:block}
+.spin{transform-origin:200px 200px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 11px;border-radius:99px;background:var(--tread);border:1px solid var(--line);color:var(--wall)}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.wheel{max-width:300px;order:-1}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">Happy birthday</span>
+   <h1>Go<br><em>Tubeless.</em></h1>
+   <p class="lede">Your Merida One-Twenty 300 just got new rubber, new sealant and a setup the pros use. This page explains what is in the box, why it makes the bike better, how to stay safe, and how to keep it working.</p>
+   <p class="sub">Read it once, then keep it. Section 6 is your maintenance schedule.</p>
+   <div class="chips"><span class="chip">29 x 2.4 front + rear</span><span class="chip">EXO sidewalls</span><span class="chip">Tubeless ready</span><span class="chip">Orange Seal</span></div>
+  </div>
+  <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Illustration of a mountain bike wheel with knobbly tyre and orange rim">
+   <g class="spin">
+    <circle cx="200" cy="200" r="165" fill="none" stroke="#161614" stroke-width="46"/>
+    <circle cx="200" cy="200" r="168" fill="none" stroke="#2b2b27" stroke-width="40" stroke-dasharray="12 9.6"/>
+    <circle cx="200" cy="200" r="141" fill="none" stroke="#ff6a13" stroke-width="6"/>
+    <circle cx="200" cy="200" r="70" fill="none" stroke="#8d8a80" stroke-width="124" stroke-dasharray="1 10"/>
+    <circle cx="200" cy="200" r="12" fill="#f2efe6"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.sec{padding:76px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(44px,8vw,92px);font-weight:900;margin:12px 0 16px}
+.sec .intro{max-width:60ch;color:var(--dim);font-size:18px}
+</style>
+
+<section class="sec" id="kit">
+<style>
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}
+.kit article{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.kit h3{font-size:30px;font-weight:800}
+.kit .for{font:700 12px/1.3 var(--mono);color:var(--seal);letter-spacing:.06em;text-transform:uppercase}
+.kit p{color:var(--dim);font-size:16px}
+.kit .big{border-color:var(--seal)}
+</style>
+ <div class="wrap">
+  <span class="tag">01 / The kit</span>
+  <h2>What is in the box</h2>
+  <p class="intro">Five parts turn a normal tube setup into a tubeless one. Every part has one job.</p>
+  <div class="kit">
+   <article class="big"><span class="for">Job: stay sealed</span><h3>Orange Seal sealant</h3><p>A liquid with tiny particles that sits inside the tyre. When a thorn or small cut lets air escape, the sealant rushes to the hole and plugs it. The injector lets you add it through the valve, so you do not have to pry the tyre open.</p></article>
+   <article><span class="for">Job: seal the rim</span><h3>Muc-Off 30mm rim tape</h3><p>Rim beds have spoke holes in them. The tape covers them so air stays in. At 30mm wide it overlaps the edges of the 25mm-wide inner rim, which is what you want.</p></article>
+   <article><span class="for">Job: let air in and out</span><h3>Muc-Off presta valves</h3><p>Machined aluminium valves with a rubber base that seals against the rim tape. The core inside unscrews, so sealant can go through the valve.</p></article>
+   <article><span class="for">Job: grip up front</span><h3>Maxxis Dissector</h3><p>29 x 2.4. 3C MaxxTerra compound, EXO sidewall, tubeless ready. A big, aggressive front tyre for cornering and braking.</p></article>
+   <article><span class="for">Job: speed out back</span><h3>Maxxis Rekon</h3><p>29 x 2.4. Dual compound, EXO sidewall, tubeless ready. It rolls fast and still grips under power.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="tyres">
+<style>
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
+.dec .tyre{border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+.dec .head{padding:18px 22px;background:var(--tread);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dec .head h3{font-size:34px;font-weight:900}
+.dec .head span{font:700 12px/1 var(--mono);color:var(--seal);letter-spacing:.1em;text-transform:uppercase}
+.dec dl{margin:0;padding:6px 22px 18px}
+.dec dl div{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:90px 1fr;gap:12px}
+.dec dl div:last-child{border:0}
+.dec dt{font:700 12px/1.6 var(--mono);color:var(--dim);text-transform:uppercase}
+.dec dd{margin:0}
+.dec .from{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--line)}
+.gloss{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 28px}
+.gloss h4{margin:0 0 6px;font:700 13px/1.3 var(--mono);color:var(--seal);letter-spacing:.08em;text-transform:uppercase}
+.gloss p{color:var(--dim);font-size:15.5px}
+</style>
+ <div class="wrap">
+  <span class="tag">02 / The tyres</span>
+  <h2>Old vs new, decoded</h2>
+  <p class="intro">The bike came with Maxxis Rekons that were not tubeless ready. These two replace them, and each does a different job.</p>
+  <div class="dec">
+   <div class="tyre">
+    <div class="head"><h3>Front</h3><span>Dissector</span></div>
+    <dl>
+     <div><dt>Was</dt><dd class="from">Rekon, not tubeless ready</dd></div>
+     <div><dt>Now</dt><dd>Maxxis Dissector 29 x 2.4</dd></div>
+     <div><dt>Rubber</dt><dd>3C MaxxTerra, three layers</dd></div>
+     <div><dt>Casing</dt><dd>EXO protection, tubeless ready</dd></div>
+     <div><dt>Why</dt><dd>The front tyre decides if you hold your line in a corner or wash out. The Dissector has bigger side knobs than the Rekon, so it bites harder when you lean and when you brake.</dd></div>
+    </dl>
+   </div>
+   <div class="tyre">
+    <div class="head"><h3>Rear</h3><span>Rekon</span></div>
+    <dl>
+     <div><dt>Was</dt><dd class="from">Rekon, not tubeless ready</dd></div>
+     <div><dt>Now</dt><dd>Maxxis Rekon 29 x 2.4</dd></div>
+     <div><dt>Rubber</dt><dd>Dual compound</dd></div>
+     <div><dt>Casing</dt><dd>EXO protection, tubeless ready</dd></div>
+     <div><dt>Why</dt><dd>The rear tyre pushes you forward, so rolling speed matters more than cornering bite. The Rekon rolls fast and still hooks up on climbs. Same name as before, but this one is built for tubeless.</dd></div>
+    </dl>
+   </div>
+  </div>
+  <div class="gloss">
+   <div><h4>TR</h4><p>Tubeless Ready. An airtight casing and a bead that clicks onto the rim and holds air without a tube. Normal tyres leak sealant through the walls.</p></div>
+   <div><h4>EXO</h4><p>A tough layer in the sidewall. It resists cuts and scrapes from rocks and roots. This matters more when you run lower pressure.</p></div>
+   <div><h4>3C MaxxTerra</h4><p>Three rubber layers. Soft on the outside for grip, firmer underneath so the knobs stay steady. The tread stays tough through the year.</p></div>
+   <div><h4>Dual compound</h4><p>Two rubber types. A firmer base makes the tyre roll well, and a softer top layer grips.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="why">
+<style>
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px}
+.why article{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.why h3{font-size:30px;font-weight:800;margin-bottom:8px}
+.why p{color:var(--dim);font-size:16px}
+.demo{margin-top:40px;border:1px solid var(--seal);border-radius:8px;background:var(--panel);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.demo h3{font-size:44px;font-weight:900;margin-bottom:10px}
+.demo .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.demo button{font:700 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:14px 16px;border-radius:4px;border:1px solid var(--line);background:var(--tread);color:var(--wall);cursor:pointer}
+.demo button[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#111}
+.demo button.go{background:var(--wall);color:#111;border-color:var(--wall)}
+.gauge{text-align:center;padding:22px;border-radius:6px;background:var(--rubber);border:1px solid var(--line)}
+.gauge .psi{font:900 110px/1 var(--display);font-variant-numeric:tabular-nums}
+.gauge .unit{font:700 12px/1 var(--mono);color:var(--dim);letter-spacing:.12em}
+.gauge .msg{margin-top:14px;min-height:52px;color:var(--wall);font-weight:700}
+.gauge .note{margin-top:8px;color:var(--dim);font-size:13.5px}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+</style>
+ <div class="wrap">
+  <span class="tag">03 / Why it is better</span>
+  <h2>What you get</h2>
+  <p class="intro">Tubeless is how most mountain bikers run their bikes today, and these are the reasons.</p>
+  <div class="why">
+   <article><h3>Fewer flats</h3><p>A tube can get pinched against the rim when you hit a rock. With no tube, that kind of flat cannot happen. Small holes seal themselves.</p></article>
+   <article><h3>More grip</h3><p>Without a tube you can run lower pressure, a few psi less. A softer tyre moulds around the ground, so it grips more in corners and over roots.</p></article>
+   <article><h3>Smoother ride</h3><p>Lower pressure also takes the sting out of small bumps. Your hands and the bike both get less shaken.</p></article>
+   <article><h3>Tougher tyres</h3><p>EXO sidewalls and proper tubeless casings stand up to sharp rocks better than the old tyres did.</p></article>
+  </div>
+  <div class="demo">
+   <div>
+    <h3>Thorn test</h3>
+    <p>Pick a setup, then ride over the thorn. Watch the pressure.</p>
+    <div class="ctl" role="group" aria-label="Choose a setup">
+     <button id="m-tube" aria-pressed="true" type="button">Old tube</button>
+     <button id="m-less" aria-pressed="false" type="button">Tubeless + sealant</button>
+    </div>
+    <div class="ctl">
+     <button id="go" class="go" type="button">Ride over thorn</button>
+     <button id="reset" type="button">Reset</button>
+    </div>
+   </div>
+   <div class="gauge" aria-live="polite">
+    <div class="psi" id="psi">24</div>
+    <div class="unit">PSI (EXAMPLE NUMBERS)</div>
+    <div class="msg" id="msg">Tyre pumped up. Ready to roll.</div>
+    <div class="note">Sealant handles small punctures. A big cut still needs a plug or a tube.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="build">
+<style>
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:900 44px/1 var(--display);color:var(--seal)}
+.steps b{display:block;font-size:18px;margin-bottom:2px}
+.steps span{color:var(--dim);font-size:16px}
+</style>
+ <div class="wrap">
+  <span class="tag">04 / Build day</span>
+  <h2>How it goes together</h2>
+  <p class="intro">Do this with an adult who has done it before, or a bike shop. Work outside or on an old sheet, because sealant stains.</p>
+  <ol class="steps">
+   <li><div><b>Clean the rim bed</b><span>Take the old tyre and tube off. Wipe the rim with rubbing alcohol so the tape sticks.</span></div></li>
+   <li><div><b>Tape the rim</b><span>Start opposite the valve hole. Pull the tape tight, press it down firmly, and overlap the start by 10 to 15cm. Cut a small hole at the valve hole.</span></div></li>
+   <li><div><b>Fit the valve</b><span>Push the valve through, seat the rubber base, and tighten the lock ring by hand.</span></div></li>
+   <li><div><b>Mount the tyre and seat the bead</b><span>Use soapy water on the bead. A floor pump with a booster, or a compressor, pops the bead into place with a loud bang.</span></div></li>
+   <li><div><b>Inject the sealant</b><span>Unscrew the valve core and inject through the valve stem. Use about 90ml (3oz) per tyre, and check the bottle for the amount it recommends. Refit the core and inflate.</span></div></li>
+   <li><div><b>Spread it around</b><span>Spin the wheel, rock it side to side, then ride gently for a few minutes. Check pressure again the next day.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec" id="safety">
+<style>
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px}
+.safe article{padding:22px 22px 22px 26px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--warn);border-radius:6px}
+.safe h3{font-size:28px;font-weight:800;margin-bottom:6px}
+.safe p{color:var(--dim);font-size:16px}
+</style>
+ <div class="wrap">
+  <span class="tag">05 / Safety</span>
+  <h2>Do this first</h2>
+  <p class="intro">Nothing here is scary. It just keeps your eyes, ears and skin out of trouble.</p>
+  <div class="safe">
+   <article><h3>Eyes and ears</h3><p>Wear safety glasses when you seat the bead or inflate the tyre. The bead snaps into place with a loud bang, and sealant can spit out of the valve. Cover your ears if you use a compressor.</p></article>
+   <article><h3>Respect the pressure limit</h3><p>Every tyre has a maximum pressure on its sidewall. Never go over it, and never leave a compressor running unattended on a tyre.</p></article>
+   <article><h3>Sealant is not a snack</h3><p>It stains clothes and floors, and it should not go in eyes or mouths. Rinse skin with water. Orange Seal is latex-based, so check the label if anyone has a latex allergy. Keep it away from pets and little siblings.</p></article>
+   <article><h3>Tape and valve check</h3><p>Look for lifted tape or air hissing around the valve before you ride. A weak seal can lose air on a descent.</p></article>
+   <article><h3>Start with more air</h3><p>Pick a safe starting pressure with your adult helper, then drop it a little at a time. Too low and the tyre can fold in corners or bash the rim on rocks.</p></article>
+   <article><h3>Take a backup</h3><p>Sealant does not fix everything. Carry a spare tube, a tyre plug kit, tyre levers and a pump. Wear a helmet every ride. Tell someone where you are going on longer rides.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="care">
+<style>
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:36px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tl article{padding:20px;background:var(--panel);border-right:1px solid var(--line)}
+.tl article:last-child{border:0}
+.tl .when{font:700 12px/1.3 var(--mono);color:var(--seal);letter-spacing:.1em;text-transform:uppercase}
+.tl h3{font-size:30px;font-weight:800;margin:8px 0 6px}
+.tl p{color:var(--dim);font-size:15.5px}
+.cl{margin-top:36px;padding:24px;border:1px solid var(--seal);border-radius:8px;background:var(--panel)}
+.cl h3{font-size:36px;font-weight:900;margin-bottom:6px}
+.cl p{color:var(--dim);margin-bottom:14px}
+.cl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.cl label{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--rubber);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.cl input{width:20px;height:20px;accent-color:var(--seal);flex:none}
+.cl input:checked+span{color:var(--ok);text-decoration:line-through;text-decoration-color:var(--line)}
+.cl .reset{margin-top:14px;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:11px 13px;background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+@media (max-width:700px){.tl article{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+ <div class="wrap">
+  <span class="tag">06 / Keeping it rolling</span>
+  <h2>Maintenance</h2>
+  <p class="intro">Tubeless needs a little care, and it is quick. Sealant dries out over time, and hot, dry weather speeds that up.</p>
+  <div class="tl">
+   <article><span class="when">After 24 hours</span><h3>Recheck</h3><p>Pump the tyres back up to your pressure. Look for any weeping sealant at the bead or the valve.</p></article>
+   <article><span class="when">Every ride</span><h3>Pressure</h3><p>Check it with a gauge. Tubeless tyres lose a little air naturally, and it is the easiest habit to build.</p></article>
+   <article><span class="when">Every 2 to 3 months</span><h3>Sealant top-up</h3><p>Shake the wheel to hear if sealant still sloshes, or open the valve and check. Inject 30 to 45ml if it looks low or dry.</p></article>
+   <article><span class="when">At every tyre change</span><h3>Full check</h3><p>Peel the old sealant out, check the rim tape for lifts, clean the valve and refresh the sealant.</p></article>
+  </div>
+  <div class="cl">
+   <h3>Pre-ride check</h3>
+   <p>Tick each one before you roll. Your ticks stay on this device.</p>
+   <ul id="list">
+    <li><label><input type="checkbox" data-k="p"><span>Tyre pressure checked with a gauge</span></label></li>
+    <li><label><input type="checkbox" data-k="v"><span>Valve caps on, no hissing at the valve</span></label></li>
+    <li><label><input type="checkbox" data-k="s"><span>No cuts or bulges in the sidewalls</span></label></li>
+    <li><label><input type="checkbox" data-k="k"><span>Spare tube, plugs, levers and pump in the bag</span></label></li>
+    <li><label><input type="checkbox" data-k="h"><span>Helmet on and buckled</span></label></li>
+    <li><label><input type="checkbox" data-k="t"><span>Told someone where I am riding</span></label></li>
+   </ul>
+   <button class="reset" id="clr" type="button">Clear ticks</button>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="crew">
+<style>
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px;margin-top:40px;max-width:760px}
+.crew figure{margin:0;background:var(--wall);color:#151513;padding:12px 12px 16px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.5);transition:transform .25s}
+.crew figure:nth-child(1){transform:rotate(-2.2deg)}
+.crew figure:nth-child(2){transform:rotate(2deg)}
+.crew figure:hover{transform:rotate(0) scale(1.03)}
+.crew img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:var(--tread)}
+.crew figcaption{padding-top:12px}
+.crew .nm{font:900 34px/1 var(--display);text-transform:uppercase}
+.crew .role{margin-top:4px;font:700 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a8400a}
+.crew .say{margin-top:8px;font-size:15px;line-height:1.45}
+.qc{margin-top:34px;max-width:60ch;color:var(--dim)}
+.qc b{color:var(--warn)}
+</style>
+ <div class="wrap">
+  <span class="tag">07 / Quality control</span>
+  <h2>Meet the pit crew</h2>
+  <p class="intro">Every good workshop has inspectors. Yoshi and Alpi have checked every tyre, and both gave it a very serious sniff.</p>
+  <div class="crew">
+   <figure>
+    <img src="dog1.jpg" alt="Yoshi, a cream golden retriever in a rainbow birthday hat, licking his nose" width="675" height="900">
+    <figcaption><div class="nm">Yoshi</div><div class="role">Head of tyre inspection</div><p class="say">Tests all valves by licking them. Lost his job for it.</p></figcaption>
+   </figure>
+   <figure>
+    <img src="dog2.jpg" alt="Alpi, a golden retriever in a rainbow birthday hat, sitting and looking up" width="681" height="900">
+    <figcaption><div class="nm">Alpi</div><div class="role">Chief of sealant supervision</div><p class="say">Sits very still until someone drops a snack. Gets the final say on rides.</p></figcaption>
+   </figure>
+  </div>
+  <p class="qc"><b>Pit crew rule:</b> keep the sealant bottle and the sharp tools out of paw reach. Yoshi and Alpi are tasters, not mechanics.</p>
+ </div>
+</section>
+
+<style>
+.foot{padding:90px 0 110px;text-align:left}
+.foot h2{font-size:clamp(54px,11vw,150px);font-weight:900;margin-bottom:18px}
+.foot h2 em{font-style:normal;color:var(--seal)}
+.foot p{max-width:50ch;color:var(--dim);font-size:18px}
+</style>
+<footer class="foot">
+ <div class="wrap">
+  <h2>Now go <em>ride.</em></h2>
+  <p>Happy birthday. Go find the muddy, rocky, rooty trails, and let the tyres do their job. Yoshi and Alpi approve this message.</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+  var psi=document.getElementById('psi'),msg=document.getElementById('msg');
+  var mTube=document.getElementById('m-tube'),mLess=document.getElementById('m-less');
+  var mode='tube',timer=null,start=24;
+  function setMode(m){mode=m;mTube.setAttribute('aria-pressed',m==='tube');mLess.setAttribute('aria-pressed',m==='less');reset()}
+  function reset(){clearInterval(timer);psi.textContent=start;msg.textContent='Tyre pumped up. Ready to roll.'}
+  function go(){
+    clearInterval(timer);var v=start;psi.textContent=v;
+    if(mode==='tube'){
+      msg.textContent='Pssssh. Thorn in the tube.';
+      timer=setInterval(function(){v=Math.max(0,v-2);psi.textContent=v;if(v===0){clearInterval(timer);msg.textContent='Flat. Time to fix a tube on the trail.'}},120);
+    }else{
+      msg.textContent='Thorn in the tyre. Sealant is moving in.';
+      var n=0;timer=setInterval(function(){n++;if(n<3){v-=1;psi.textContent=v}else{clearInterval(timer);msg.textContent='Sealed. You lost a little air and kept riding.'}},400);
+    }
+  }
+  mTube.addEventListener('click',function(){setMode('tube')});
+  mLess.addEventListener('click',function(){setMode('less')});
+  document.getElementById('go').addEventListener('click',go);
+  document.getElementById('reset').addEventListener('click',reset);
+
+  var boxes=[].slice.call(document.querySelectorAll('#list input')),KEY='go-tubeless-check';
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');boxes.forEach(function(b){b.checked=!!s[b.dataset.k]})}catch(e){}}
+  function save(){try{var s={};boxes.forEach(function(b){s[b.dataset.k]=b.checked});localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  boxes.forEach(function(b){b.addEventListener('change',save)});
+  document.getElementById('clr').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});save()});
+  load();
+})();
+</script>
+</body>
+</html>
